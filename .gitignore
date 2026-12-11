@@ -1,0 +1,5 @@
+.env
+requirements.env
+venv/
+__pycache__/
+*.py[cod]

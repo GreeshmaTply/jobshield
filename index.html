@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobShield – Fake Job & Scam Detector</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">🛡️ JobShield</div>
+            <p class="subtitle">Verify job postings, recruiter emails, and links before you apply.</p>
+        </header>
+
+        <form id="jobForm" class="card input-card">
+            <div class="form-group">
+                <label for="jobUrl">Company Website or Job Link (Optional)</label>
+                <input type="text" inputmode="url" id="jobUrl" placeholder="e.g., https://careers.example.com/job-123" />
+            </div>
+
+            <div class="form-group">
+                <label for="recruiterEmail">Recruiter Email or Contact (Optional)</label>
+                <input type="text" id="recruiterEmail" placeholder="e.g., hr.hiring@gmail.com or WhatsApp link" />
+            </div>
+
+            <div class="form-group">
+                <label for="jobDesc">Job Description / WhatsApp Forward Message *</label>
+                <textarea id="jobDesc" rows="5" placeholder="Paste the full job message or description here..."
+                    required></textarea>
+            </div>
+
+            <button type="submit" id="analyzeBtn" class="btn-primary">Analyze Job Posting</button>
+        </form>
+
+        <section id="resultSection" class="card result-card hidden">
+            <div class="score-header">
+                <div>
+                    <span class="label">Trust Score</span>
+                    <h2 id="trustScore">85 / 100</h2>
+                </div>
+                <span id="riskBadge" class="badge badge-safe">Low Risk</span>
+            </div>
+
+            <div class="progress-bar">
+                <div id="scoreFill" class="progress-fill"></div>
+            </div>
+
+            <h3>Analysis Breakdown</h3>
+            <ul id="flagsList" class="flags-list"></ul>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
