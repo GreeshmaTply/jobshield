@@ -29,11 +29,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Initialize Gemini client (Vertex AI express mode for AQ. API key)
-api_key = os.getenv("GEMINI_API_KEY")
-if not api_key:
+# Initialize Gemini client (Google AI Studio API)
+if not os.environ.get("GEMINI_API_KEY"):
     raise RuntimeError("GEMINI_API_KEY is not set in backend/.env or .env")
-client = genai.Client(vertexai=True, api_key=api_key)
+client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
 
 
 class JobRequest(BaseModel):
@@ -117,7 +116,7 @@ async def analyze_job(job: JobRequest):
 
     try:
         response = await client.aio.models.generate_content(
-            model="gemini-3.5-flash-lite",
+            model="gemini-2.5-flash",
             contents=prompt,
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",
